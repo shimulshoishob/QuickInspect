@@ -1,4 +1,4 @@
-<h1 align="center">NinaPro Study Workspace</h1>
+<h1 align="center">QuickInspect Study Workspace</h1>
 <p align="center">A private, all-in-one study workspace that runs on your own computer.<br>
 Read and annotate PDFs and code, explore <b>.mat</b> / JSON / SQLite data, keep notes, and plan your studying.</p>
 
@@ -38,7 +38,7 @@ See the [User guide](docs/USER_GUIDE.md) for a walkthrough of every feature.
 ## Quick start
 
 ```bash
-git clone <this repo> && cd NinaProDB_Visualization
+git clone <this repo> && cd QuickInspect
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
