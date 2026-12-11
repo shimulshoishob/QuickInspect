@@ -9,7 +9,7 @@ from pygments.lexers import (MatlabLexer, TextLexer, get_all_lexers, get_lexer_b
                              get_lexer_for_filename, guess_lexer)
 from pygments.util import ClassNotFound
 
-from common import highlight_lines, read_text, ws
+from quickinspect.common import highlight_lines, read_text, ws
 
 bp = Blueprint("code_viewer", __name__)
 MAX_BYTES = 2_000_000

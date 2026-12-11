@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Workspace</title>
 <script>try{var p=JSON.parse(localStorage.getItem('theme')||'"system"');document.documentElement.dataset.theme=(p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/annotations.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/core/base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/core/app.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/core/annotations.css') }}">
 <link rel="stylesheet" href="/pygments.css">
-{% for n in ['mat', 'json', 'md', 'sql', 'code', 'pdf', 'office', 'study'] %}<link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ n ~ '.css') }}">
+{% for n in ['viewers/mat', 'viewers/json', 'viewers/md', 'viewers/sql', 'viewers/code', 'viewers/pdf', 'viewers/office', 'pages/study'] %}<link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ n ~ '.css') }}">
 {% endfor %}
 </head>
 <body>
@@ -50,17 +50,17 @@
 
 <div id="toast" aria-live="polite"></div>
 <script>window.ANN_CATS = {{ ann_cats|tojson }};</script>
-<script src="{{ url_for('static', filename='js/icons.js') }}"></script>
-<script src="{{ url_for('static', filename='js/util.js') }}"></script>
-<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
-<script src="{{ url_for('static', filename='js/annotations.js') }}"></script>
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
-<script src="{{ url_for('static', filename='js/study.js') }}"></script>
-<script src="{{ url_for('static', filename='js/planner.js') }}"></script>
-<script src="{{ url_for('static', filename='js/reference.js') }}"></script>
-<script src="{{ url_for('static', filename='js/toolkit.js') }}"></script>
-<script src="{{ url_for('static', filename='js/palette.js') }}"></script>
-{% for n in ['mat', 'json', 'md', 'sql', 'code', 'pdf', 'image', 'docx', 'pptx'] %}<script src="{{ url_for('static', filename='js/' ~ n ~ '.js') }}"></script>
+<script src="{{ url_for('static', filename='js/core/icons.js') }}"></script>
+<script src="{{ url_for('static', filename='js/core/util.js') }}"></script>
+<script src="{{ url_for('static', filename='js/core/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/core/annotations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/core/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/study.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/planner.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/reference.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/toolkit.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/palette.js') }}"></script>
+{% for n in ['mat', 'json', 'md', 'sql', 'code', 'pdf', 'image', 'docx', 'pptx'] %}<script src="{{ url_for('static', filename='js/viewers/' ~ n ~ '.js') }}"></script>
 {% endfor %}
 <script>App.init();</script>
 </body>

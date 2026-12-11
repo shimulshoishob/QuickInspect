@@ -20,7 +20,7 @@ document can never send it anywhere, and so that a web page you visit cannot use
 
 ## Privacy
 
-* No telemetry, no analytics, no external requests. pdf.js is vendored in `static/vendor/pdfjs`.
+* No telemetry, no analytics, no external requests. pdf.js is vendored in `quickinspect/static/vendor/pdfjs`.
 * Your study data is in `workspace.db` (git-ignored). Your original files are never copied; only their paths, names,
   sizes and a content fingerprint are stored.
 * A backup file contains your notes, annotations (including quoted text from your documents), tags and paths. Treat it

@@ -11,9 +11,9 @@ from flask import Blueprint, Response, abort, jsonify, request
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, FloatObject, NameObject, NumberObject, TextStringObject
 
-import store
-from catalog import ANNOTATION_CATEGORIES, ANNOTATION_KINDS, describe
-from common import ws
+from quickinspect.storage import store
+from quickinspect.catalog import ANNOTATION_CATEGORIES, ANNOTATION_KINDS, describe
+from quickinspect.common import ws
 
 bp = Blueprint("annotations", __name__)
 MAX_TEXT, MAX_QUOTE, MAX_LOCATOR = 20_000, 4_000, 400_000

@@ -68,7 +68,7 @@ $('#mdModes').onclick = e => {
 $('#tocBtn').onclick = () => { tocOpen = !tocOpen; store.set('tocOpen', tocOpen); toc.hidden = !tocOpen; $('#tocBtn').classList.toggle('active', tocOpen); $('#tocBtn').setAttribute('aria-pressed', tocOpen); };
 $('#mdMore').onclick = e => UI.menu(e.currentTarget, [{label: 'Copy Markdown source', onClick: () => copyText($('#src').value)}, {label: 'Export as HTML', icon: 'download', onClick: exportHtml}, {sep: true}, {label: 'Print / save as PDF', icon: 'print', onClick: () => print()}]);
 const exportHtml = async () => {
-  const css = await (await fetch('/static/css/md.css')).text(), pyg = await (await fetch('/pygments.css')).text();
+  const css = await (await fetch('/static/css/viewers/md.css')).text(), pyg = await (await fetch('/pygments.css')).text();
   const page = `<!doctype html><meta charset=utf-8><title>${esc(cur.name)}</title><style>body{font:16px/1.7 -apple-system,Segoe UI,sans-serif;margin:0}${pyg}:root{--bg:#fff;--bg2:#f6f7f9;--bg3:#eceef2;--fg:#1c2128;--fg2:#5b6572;--line:#dde1e7;--accent:#2f81f7;--hover:#eef1f5;--sel:#e3ecfb}.copy,#toc{display:none}${css}</style><article class="markdown-body">${doc.innerHTML}</article>`;
   download(cur.name.replace(/\.\w+$/, '') + '.html', page, 'text/html');
 };

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ["WORKSPACE_DB"] = str(Path(tempfile.mkdtemp()) / "docs.db")
 
-from main import app  # noqa: E402
+from quickinspect.app import app  # noqa: E402
 
 
 class DocumentationTests(unittest.TestCase):
@@ -31,7 +31,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(broken, [])
 
     def test_documented_database_version_matches_the_code(self):
-        import store
+        from quickinspect.storage import store
         text = (ROOT / "docs" / "DATA_MODEL.md").read_text()
         self.assertIn(f"currently **{len(store.MIGRATIONS)}** migrations", text)
 

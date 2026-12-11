@@ -12,7 +12,9 @@ import time
 import uuid
 from pathlib import Path
 
-DB_PATH = Path(os.environ.get("WORKSPACE_DB", Path(__file__).resolve().parent / "workspace.db"))
+from quickinspect.paths import DEFAULT_DB
+
+DB_PATH = Path(os.environ.get("WORKSPACE_DB", DEFAULT_DB))
 LOCK = threading.RLock()
 
 MIGRATIONS = [
@@ -374,7 +376,7 @@ def import_legacy_comments():
         return
     try:
         data = json.loads(legacy.read_text("utf-8"))
-        from catalog import describe
+        from quickinspect.catalog import describe
         for path, items in data.items():
             p = Path(path)
             info = describe(p) if p.exists() else {"path": path, "name": p.name, "ext": p.suffix.lower(), "category": "code",

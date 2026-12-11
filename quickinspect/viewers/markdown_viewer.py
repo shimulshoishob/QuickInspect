@@ -5,8 +5,8 @@ import markdown
 import nh3
 from flask import Blueprint, abort, jsonify, request
 
-from catalog import VIEWER_EXTS
-from common import read_text, ws
+from quickinspect.catalog import VIEWER_EXTS
+from quickinspect.common import read_text, ws
 
 bp = Blueprint("md_viewer", __name__)
 

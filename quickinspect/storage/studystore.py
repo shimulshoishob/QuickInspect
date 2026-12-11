@@ -9,8 +9,8 @@ import time
 import uuid
 from datetime import date, timedelta
 
-import store
-from store import LOCK, conn
+from quickinspect.storage import store
+from quickinspect.storage.store import LOCK, conn
 
 # column types: sN = string (max N chars), t = long text, i = int, f = float, b = bool, d = date (YYYY-MM-DD or empty), j = list of strings, id = id or empty
 RESOURCES = {

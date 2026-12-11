@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ["WORKSPACE_DB"] = str(Path(tempfile.mkdtemp()) / "boot.db")
 
-import store  # noqa: E402
-from main import app  # noqa: E402
+from quickinspect.storage import store  # noqa: E402
+from quickinspect.app import app  # noqa: E402
 from pypdf import PdfReader  # noqa: E402
 
 DATA = ROOT / "data"

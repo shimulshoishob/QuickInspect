@@ -5,7 +5,7 @@ description = "A local study workspace for reading, annotating and organising PD
 requires-python = ">=3.9"
 
 [tool.ruff]
-exclude = [".venv", "static/vendor", "data"]
+exclude = [".venv", "quickinspect/static/vendor", "data"]
 target-version = "py39"
 
 [tool.ruff.lint]

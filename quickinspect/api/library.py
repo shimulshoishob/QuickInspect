@@ -8,10 +8,10 @@ from pathlib import Path
 
 from flask import Blueprint, abort, jsonify, request
 
-import store
-import studystore
-from catalog import BY_ID, CATEGORIES, EXT_CATEGORY, describe, viewer_for
-from common import highlight_lines, natural_key, ws
+from quickinspect.storage import store
+from quickinspect.storage import studystore
+from quickinspect.catalog import BY_ID, CATEGORIES, EXT_CATEGORY, describe, viewer_for
+from quickinspect.common import highlight_lines, natural_key, ws
 
 bp = Blueprint("library", __name__)
 MAX_LISTING = 3000
@@ -98,7 +98,7 @@ def fs_preview():
             with open(p, "rb") as fh:
                 head = fh.read(6000)
             if b"\0" not in head:
-                from viewers.code_viewer import pick_lexer
+                from quickinspect.viewers.code_viewer import pick_lexer
                 text = head.decode("utf-8", "replace")
                 lexer = pick_lexer(p, text)
                 lines = text.split("\n")[:40]

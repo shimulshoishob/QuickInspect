@@ -13,7 +13,7 @@ import numpy as np
 from flask import Blueprint, Response, abort, jsonify, request
 from scipy.io import loadmat
 
-from common import ws
+from quickinspect.common import ws
 
 bp = Blueprint("mat_viewer", __name__)
 MAX_ROWS_PER_REQUEST = 1000

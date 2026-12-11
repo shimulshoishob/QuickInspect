@@ -10,9 +10,9 @@ from datetime import datetime
 
 from flask import Blueprint, Response, abort, jsonify, request
 
-import store
-import studystore as S
-from store import LOCK, conn
+from quickinspect.storage import store
+from quickinspect.storage import studystore as S
+from quickinspect.storage.store import LOCK, conn
 
 bp = Blueprint("backup", __name__)
 VERSION = 1
@@ -62,7 +62,7 @@ def _file(path_str, cache):
     """Library record for a path, created (as a placeholder) if the file is not known yet."""
     if path_str not in cache:
         from pathlib import Path
-        from catalog import category_for
+        from quickinspect.catalog import category_for
         p = Path(path_str)
         cache[path_str] = store.ensure({"path": path_str, "name": p.name, "ext": p.suffix.lower(), "category": category_for(p.suffix), "size": 0, "mtime": 0})
     return cache[path_str]

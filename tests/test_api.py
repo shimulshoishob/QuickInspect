@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ["WORKSPACE_DB"] = str(Path(tempfile.mkdtemp()) / "test.db")
 
-import catalog  # noqa: E402
-import store  # noqa: E402
-from main import app  # noqa: E402
-from viewers import library  # noqa: E402
+from quickinspect import catalog  # noqa: E402
+from quickinspect.storage import store  # noqa: E402
+from quickinspect.app import app  # noqa: E402
+from quickinspect.api import library  # noqa: E402
 
 DATA = ROOT / "data"
 
@@ -169,7 +169,7 @@ class Phase3Tests(unittest.TestCase):
         self.assertEqual(self.c.get("/api/docx", query_string={"path": f"{self.d}/code/example.py"}).status_code, 404)
 
     def test_docx_sanitises_script_and_data_links(self):
-        from viewers.office_viewer import _attr_filter
+        from quickinspect.viewers.office_viewer import _attr_filter
         self.assertIsNone(_attr_filter("a", "href", "javascript:alert(1)"))
         self.assertIsNone(_attr_filter("a", "href", "data:text/html;base64,AAAA"))
         self.assertEqual(_attr_filter("img", "src", "data:image/png;base64,AAAA"), "data:image/png;base64,AAAA")
