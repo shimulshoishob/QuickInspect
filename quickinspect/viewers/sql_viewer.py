@@ -11,8 +11,8 @@ import sqlparse
 from flask import Blueprint, Response, abort, jsonify, request
 from pygments.lexers import SqlLexer
 
-from catalog import VIEWER_EXTS
-from common import highlight_lines, read_text, ws
+from quickinspect.catalog import VIEWER_EXTS
+from quickinspect.common import highlight_lines, read_text, ws
 
 bp = Blueprint("sql_viewer", __name__)
 

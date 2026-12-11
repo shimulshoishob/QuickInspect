@@ -4,10 +4,10 @@ import os
 
 from flask import Blueprint, abort, jsonify, request
 
-import store
-import studystore as S
-from catalog import describe
-from common import ws
+from quickinspect.storage import store
+from quickinspect.storage import studystore as S
+from quickinspect.catalog import describe
+from quickinspect.common import ws
 
 bp = Blueprint("study", __name__)
 

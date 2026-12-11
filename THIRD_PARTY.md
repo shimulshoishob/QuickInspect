@@ -14,7 +14,7 @@ package metadata (`pip show <package>`) before redistributing.
 | [mammoth](https://github.com/mwilliamson/python-mammoth) | Word to HTML | BSD-2-Clause |
 | [python-pptx](https://github.com/scanny/python-pptx) | PowerPoint reading | MIT |
 | [pypdf](https://github.com/py-pdf/pypdf) | writing annotations into exported PDFs | BSD-3-Clause |
-| [pdf.js](https://mozilla.github.io/pdf.js/) 4.10.38 (vendored in `static/vendor/pdfjs/`) | PDF rendering in the browser | Apache-2.0 (licence file included) |
+| [pdf.js](https://mozilla.github.io/pdf.js/) 4.10.38 (vendored in `quickinspect/static/vendor/pdfjs/`) | PDF rendering in the browser | Apache-2.0 (licence file included) |
 | [ruff](https://docs.astral.sh/ruff/) (development only) | static analysis | MIT |
 
-Icons in `static/js/icons.js` are simple stroke paths drawn for this project.
+Icons in `quickinspect/static/js/core/icons.js` are simple stroke paths drawn for this project.

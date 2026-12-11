@@ -2,6 +2,12 @@
 
 All notable changes. The project was built in phases; each phase is a coherent, tested step.
 
+## Unreleased: project restructure
+
+* All application code now lives in the `quickinspect/` package: `api/`, `viewers/`, `storage/`, `templates/`, `static/`.
+* `static/js` and `static/css` are split into `core/`, `pages/` and `viewers/`.
+* No change to behaviour, endpoints or data: `python main.py`, `data/` and `workspace.db` stay where they were.
+
 ## Unreleased: final polish (Phase 7 of the redesign)
 
 * **States**: every viewer now shares one loading overlay ("Opening …", only after 250 ms) and one error state (reason,

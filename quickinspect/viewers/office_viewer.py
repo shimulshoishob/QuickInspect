@@ -9,7 +9,7 @@ from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 from pptx.util import Emu
 
-from common import ws
+from quickinspect.common import ws
 
 bp = Blueprint("office_viewer", __name__)
 MAX_BYTES = 60 * 1024 * 1024

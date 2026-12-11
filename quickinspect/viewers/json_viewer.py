@@ -1,8 +1,8 @@
 """JSON viewer API: serves the raw text; parsing/rendering happens in the browser."""
 from flask import Blueprint, abort, jsonify, request
 
-from catalog import VIEWER_EXTS
-from common import read_text, ws
+from quickinspect.catalog import VIEWER_EXTS
+from quickinspect.common import read_text, ws
 
 bp = Blueprint("json_viewer", __name__)
 MAX_BYTES = 100 * 1024 * 1024

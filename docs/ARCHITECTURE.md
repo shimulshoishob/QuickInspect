@@ -7,11 +7,11 @@ your computer at `http://127.0.0.1:8000`.
 ```
  Browser (single page, hash routes)                          Python process (Flask)
 ┌────────────────────────────────────────────┐   JSON    ┌───────────────────────────────────────────┐
-│ app.js  router, dashboard, file browser    │  over     │ main.py        app factory, blueprints     │
+│ app.js  router, dashboard, file browser    │  over     │ app.py         Flask app, blueprints       │
 │ study.js / planner.js / toolkit.js / ...   │  HTTP     │ common.py      access rules, security      │
-│ one script + one pane per viewer           │ ───────►  │ viewers/*.py   one blueprint per feature   │
-│ util.js, annotations.js, icons.js          │ ◄───────  │ store.py       SQLite: files, annotations  │
-│ localStorage: view preferences             │           │ studystore.py  SQLite: study data          │
+│ one script + one pane per viewer           │ ───────►  │ api/, viewers/ one blueprint per feature   │
+│ util.js, annotations.js, icons.js          │ ◄───────  │ storage/       SQLite: files, annotations, │
+│ localStorage: view preferences             │           │                and study data              │
 └────────────────────────────────────────────┘           └───────────────┬───────────────────────────┘
                                                                          │ read-only access
                                                           your files (home folder, drives)   workspace.db
@@ -29,17 +29,20 @@ your computer at `http://127.0.0.1:8000`.
 
 ## Backend
 
+Paths below are relative to the `quickinspect/` package; `main.py` in the project root only starts it.
+
 | Module | Responsibility |
 |---|---|
-| `main.py` | Creates the Flask app, registers every blueprint, serves the single page (`templates/index.html`). |
+| `app.py` | Creates the Flask app, registers every blueprint, serves the single page (`templates/index.html`). |
+| `paths.py` | Project root, sample-data folder and default database location. |
 | `common.py` | `Workspace` (which paths may be read), `register_common` (Host/Origin checks, security headers, `/api/asset`, `/pygments.css`, JSON error handler, `run()`), syntax-highlight helpers (`highlight_lines`, `read_text`). |
 | `catalog.py` | The eight study categories, extension lists, `viewer_for(ext)`, annotation kinds and the colour palette. |
-| `store.py` | SQLite connection, **versioned migrations** (`MIGRATIONS`), the `files` library (recents, favourites, pins, fingerprints), settings, annotations, one-time import of the old `comments.json`, default subjects. |
-| `studystore.py` | Validated CRUD for subjects, notes, snippets, practice questions, to-dos, goals, sessions, reminders, exams, checklists and collections; spaced-repetition scheduling; progress summary; tags; unified search. |
-| `viewers/library.py` | Folder listing, file preview, native OS file dialog, recents/favourites/pins, settings. |
-| `viewers/annotations.py` | Annotation API and the **annotated-PDF export** (pypdf). |
-| `viewers/study.py` | HTTP layer over `studystore` (notes, links, practice, file organisation, search). |
-| `viewers/backup.py` | JSON backup and merge-restore of everything you created. |
+| `storage/store.py` | SQLite connection, **versioned migrations** (`MIGRATIONS`), the `files` library (recents, favourites, pins, fingerprints), settings, annotations, one-time import of the old `comments.json`, default subjects. |
+| `storage/studystore.py` | Validated CRUD for subjects, notes, snippets, practice questions, to-dos, goals, sessions, reminders, exams, checklists and collections; spaced-repetition scheduling; progress summary; tags; unified search. |
+| `api/library.py` | Folder listing, file preview, native OS file dialog, recents/favourites/pins, settings. |
+| `api/annotations.py` | Annotation API and the **annotated-PDF export** (pypdf). |
+| `api/study.py` | HTTP layer over `studystore` (notes, links, practice, file organisation, search). |
+| `api/backup.py` | JSON backup and merge-restore of everything you created. |
 | `viewers/mat_viewer.py` | MATLAB files (v5/v7 and v7.3): sheets, pages of rows, statistics, decimated chart series, CSV/ZIP export. |
 | `viewers/json_viewer.py`, `markdown_viewer.py`, `sql_viewer.py`, `code_viewer.py`, `office_viewer.py` | Text-based viewers, SQLite access, source highlighting/outline/save, Word and PowerPoint readers. |
 
@@ -64,7 +67,7 @@ Relative paths are interpreted relative to the sample `data/` folder, which keep
 
 ### Persistence
 
-`workspace.db` (SQLite, WAL mode, next to the code; override with `WORKSPACE_DB`) stores everything the app remembers.
+`workspace.db` (SQLite, WAL mode, in the project folder; override with `WORKSPACE_DB`) stores everything the app remembers.
 See [DATA_MODEL.md](DATA_MODEL.md). Schema changes are **append-only**: add a script to `store.MIGRATIONS`;
 `PRAGMA user_version` records how many have run, so existing databases upgrade in place (covered by a test).
 
@@ -98,7 +101,10 @@ drawing), a `category` (colour), your `text`, the marked `quote`, and a viewer-s
 
 ## Front end
 
-No bundler: `templates/index.html` includes the scripts in this order, then calls `App.init()`.
+No bundler: `quickinspect/templates/index.html` includes the scripts in this order, then calls `App.init()`.
+
+Scripts live in `static/js/`: shared ones in `core/`, full pages in `pages/`, file viewers in `viewers/`.
+Stylesheets in `static/css/` use the same three folders.
 
 | Script | Role |
 |---|---|
@@ -134,18 +140,18 @@ click in browser / palette / link ─► App.open(path) ─► #/open?path=…
 ### Add a viewer for a new file type
 
 1. Map the extension in `catalog.py` (`VIEWER_EXTS`, and a category in `CATEGORIES` if needed).
-2. Add `viewers/<name>_viewer.py` with a `Blueprint` and register it in `viewers/__init__.py`.
+2. Add `viewers/<name>_viewer.py` with a `Blueprint` and add it to `BLUEPRINTS` in `viewers/__init__.py`.
 3. Add `templates/partials/<name>.html` (`<section class="vpane" id="v-<name>" hidden>`), include it in `index.html`.
-4. Add `static/js/<name>.js` (copy the scoped header from an existing viewer) registering `Viewers.<name>`,
-   and a stylesheet whose rules are prefixed with `#v-<name>`.
+4. Add `static/js/viewers/<name>.js` (copy the scoped header from an existing viewer) registering `Viewers.<name>`,
+   and a stylesheet in `static/css/viewers/` whose rules are prefixed with `#v-<name>`.
 5. Add API tests in `tests/` and a line in `tests/e2e_smoke.js`.
 
 ### Add a study resource (a new list of items)
 
 1. Add a table in a **new** migration in `store.MIGRATIONS`.
 2. Declare its columns and types in `studystore.RESOURCES` (this gives you validated CRUD at `/api/study/<name>`).
-3. Include it in `viewers/backup.py` so it is backed up and restored.
-4. Build the page in `static/js/` and register it with `App.pages.<name>`.
+3. Include it in `api/backup.py` so it is backed up and restored.
+4. Build the page in `static/js/pages/` and register it with `App.pages.<name>`.
 
 ### Add a database migration
 

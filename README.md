@@ -76,12 +76,21 @@ works offline.
 ## Project layout
 
 ```
-main.py  common.py  catalog.py  store.py  studystore.py   Flask app, access rules, categories, SQLite storage
-viewers/                one Flask blueprint per feature
-templates/              page shell and one partial per viewer
-static/                 front end (plain JavaScript and CSS) and the vendored pdf.js
-data/                   sample files            tests/   unit tests and a browser smoke test
-docs/                   documentation
+main.py                  entry point: python main.py [START_FOLDER]
+quickinspect/            the application package
+  app.py                 creates the Flask app and registers every blueprint
+  common.py              file access rules, security headers, shared endpoints
+  catalog.py             file categories and which viewer opens which extension
+  paths.py               locations of the sample data and the database
+  api/                   library, annotations, study data, backup
+  viewers/               one Flask blueprint per file type
+  storage/               SQLite: store.py (files, annotations), studystore.py (study data)
+  templates/             page shell and one partial per viewer
+  static/js, static/css  front end, each split into core/, pages/ and viewers/
+  static/vendor/pdfjs    vendored pdf.js (Apache-2.0)
+data/                    sample files for every viewer, one folder per type
+tests/                   unit tests and a browser smoke test
+docs/                    documentation
 ```
 
 ## Testing

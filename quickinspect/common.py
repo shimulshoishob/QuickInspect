@@ -9,8 +9,8 @@ from flask import abort, jsonify, request, send_file, Response
 from pygments.formatters import HtmlFormatter
 from pygments.token import STANDARD_TYPES, Token
 
+from quickinspect.paths import SAMPLE_DATA
 
-BASE = Path(__file__).resolve().parent
 HOST_OK = {"127.0.0.1", "localhost", "[::1]", "::1"}
 
 
@@ -56,7 +56,7 @@ class Workspace:
         return path
 
 
-ws = Workspace(BASE / "data")
+ws = Workspace(SAMPLE_DATA)
 
 
 def read_text(path, limit=5_000_000):

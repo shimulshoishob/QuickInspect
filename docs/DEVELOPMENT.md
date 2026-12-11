@@ -18,20 +18,28 @@ Python 3.9 or newer (developed on 3.14). Node.js is **not** required to run the 
 |---|---|---|
 | Port | `PORT=9000 python main.py` | `8000` |
 | Start folder | `python main.py /path/to/folder` (or Settings → Start folder) | `data/` |
-| Database file | `WORKSPACE_DB=/path/study.db` | `workspace.db` next to `store.py` |
+| Database file | `WORKSPACE_DB=/path/study.db` | `workspace.db` in the project folder |
 
-Templates are cached by Flask: **restart the server** after editing anything in `templates/`. Static files
-(`static/js`, `static/css`) are served fresh; reload the page.
+Templates are cached by Flask: **restart the server** after editing anything in `quickinspect/templates/`. Static files
+(`quickinspect/static/js`, `quickinspect/static/css`) are served fresh; reload the page.
 
 ## Project layout
 
 ```
-main.py  common.py  catalog.py  store.py  studystore.py     backend core
-viewers/                 one Flask blueprint per feature (see docs/ARCHITECTURE.md)
-templates/index.html     the page shell;  templates/partials/<viewer>.html  one pane per viewer
-static/js, static/css    front end;  static/vendor/pdfjs  vendored pdf.js (Apache-2.0)
-data/                    sample files for every viewer (used by the tests and as the default folder)
-tests/                   unit tests (unittest) and a browser smoke test
+main.py                  entry point: python main.py [START_FOLDER]
+quickinspect/            the application package
+  app.py                 creates the Flask app and registers every blueprint
+  common.py              file access rules, security headers, shared endpoints
+  catalog.py             file categories and which viewer opens which extension
+  paths.py               locations of the sample data and the database
+  api/                   library, annotations, study data, backup
+  viewers/               one Flask blueprint per file type
+  storage/               SQLite: store.py (files, annotations), studystore.py (study data)
+  templates/             page shell and one partial per viewer
+  static/js, static/css  front end, each split into core/, pages/ and viewers/
+  static/vendor/pdfjs    vendored pdf.js (Apache-2.0)
+data/                    sample files for every viewer, one folder per type
+tests/                   unit tests and a browser smoke test
 docs/                    documentation
 ```
 
@@ -40,7 +48,7 @@ docs/                    documentation
 ```bash
 python -m unittest discover -s tests        # 50+ API, storage and documentation tests (a second or two)
 ruff check .                                # static analysis (configured in pyproject.toml)
-for f in static/js/*.js; do node --check "$f"; done      # syntax check of the front end
+for f in quickinspect/static/js/*/*.js; do node --check "$f"; done      # syntax check of the front end
 ```
 
 * **API tests** use Flask's test client with a temporary database (`store.reset(path)` gives each test a fresh one).
@@ -75,7 +83,7 @@ for f in static/js/*.js; do node --check "$f"; done      # syntax check of the f
 **JavaScript**
 * No build step and no dependencies. Scripts are plain browser JavaScript (ES2020).
 * Never use `confirm()` / `prompt()`; use `UI.confirm` / `UI.prompt` / `UI.menu` from `ui.js`. Style with the CSS tokens in
-  `static/css/base.css` (`var(--accent)`, `--r-md`, `--fs-md`, ...), never with literal colours, so light and dark both work.
+  `static/css/core/base.css` (`var(--accent)`, `--r-md`, `--fs-md`, ...), never with literal colours, so light and dark both work.
 * Never leave a viewer blank or spinning when it fails: **throw** from `Viewers.<name>` and the app shows one shared
   error state (what happened, Try again, Open with system app, Go back). Slow opens get a shared "Opening…" overlay.
 * Give new class names a prefix or a scope (`#v-name`, `.ui-tip`): a generic name such as `.tip` can collide with
@@ -91,7 +99,7 @@ for f in static/js/*.js; do node --check "$f"; done      # syntax check of the f
   most gaps, but do not rely on it for new controls).
 
 **CSS**
-* Design tokens (colours, radius) live in `static/css/base.css`; use `var(--...)`, never hard-coded colours, so light and
+* Design tokens (colours, radius) live in `static/css/core/base.css`; use `var(--...)`, never hard-coded colours, so light and
   dark themes both work. One accent colour only.
 * Viewer stylesheets are scoped with `#v-<name>`.
 
@@ -99,10 +107,10 @@ for f in static/js/*.js; do node --check "$f"; done      # syntax check of the f
 
 * **Add a viewer / study resource / migration**: step-by-step lists in [ARCHITECTURE.md](ARCHITECTURE.md#extending-the-app).
 * **Update pdf.js**: download the `pdfjs-dist` package of the version you want, replace `pdf.min.mjs`,
-  `pdf.worker.min.mjs`, `standard_fonts/`, `cmaps/` and `LICENSE` in `static/vendor/pdfjs/`, update the version in
+  `pdf.worker.min.mjs`, `standard_fonts/`, `cmaps/` and `LICENSE` in `quickinspect/static/vendor/pdfjs/`, update the version in
   `README.txt` there, and run the smoke test (open a PDF, search, annotate). The app was verified with 4.10.38.
 * **Add a built-in reference entry** (complexity row, concept, pattern, starter question): edit
-  `static/js/reference.js`. Patterns must be runnable Python; test them before committing.
+  `quickinspect/static/js/pages/reference.js`. Patterns must be runnable Python; test them before committing.
 * **Reset your local data**: stop the app and delete `workspace.db*`.
 
 ## Release checklist
